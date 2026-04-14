@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Monika's Birthday - A PhD Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, rgba(255,182,193,0.9), rgba(216,191,216,0.85) 30%, rgba(116,63,146,0.95) 70%), linear-gradient(135deg, #ff9dcc 0%, #c69af8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff3fb;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            position: relative;
+            background: rgba(255,240,250,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 18px 55px rgba(0,0,0,0.14);
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .birthday-emoji {
+            font-size: 2em;
+            display: inline-block;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .countdown {
+            display: inline-block;
+            background: rgba(255,230,245,0.28);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            opacity: 0.9;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        /* Card Section */
+        .card {
+            background: rgba(255,240,250,0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.14);
+            animation: slideUp 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            color: #dd6ec3;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: #b85ddf;
+            font-size: 1.3em;
+            margin: 20px 0 15px 0;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255,240,250,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(16px);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+
+        /* Psychology Fun Facts */
+        .fun-fact {
+            background: rgba(255,240,250,0.12);
+            border-left: 4px solid #d17ce8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 12px;
+            font-style: italic;
+            color: #31143b;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            padding-left: 50px;
+            border-left: 3px solid #d17ce8;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '●';
+            position: absolute;
+            left: -10px;
+            font-size: 1.5em;
+            color: #d17ce8;
+        }
+
+        .timeline-item h4 {
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+
+        /* Interactive Quiz */
+        .quiz-container {
+            background: rgba(255,240,250,0.06);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 16px 45px rgba(0,0,0,0.10);
+        }
+
+        .quiz-question {
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 0 rgba(255,255,255,0.1);
+        }
+
+        .quiz-option:hover {
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,240,250,0.24);
+            transform: translateX(2px);
+        }
+
+        .quiz-option input {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(76,175,80,0.12);
+            border-left: 4px solid #4caf50;
+            border-radius: 12px;
+            display: none;
+            color: #2e7d32;
+        }
+
+        /* Message Board */
+        .message-board {
+            background: rgba(255,240,250,0.06);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 16px 45px rgba(0,0,0,0.08);
+        }
+
+        .message-card {
+            background: rgba(255,240,250,0.08);
+            padding: 18px;
+            margin: 12px 0;
+            border-left: 4px solid rgba(236,124,210,0.9);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            color: #1f1f1f;
+        }
+
+        .message-author {
+            font-weight: bold;
+            color: #4a2d76;
+            margin-bottom: 8px;
+        }
+
+        .message-text {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Brother's Message */
+        .brother-message {
+            background: rgba(255,240,250,0.08);
+            color: #2d063f;
+            padding: 30px;
+            border-radius: 25px;
+            margin: 30px 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: center;
+            box-shadow: 0 18px 55px rgba(0,0,0,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(20px);
+        }
+
+        .brother-message h3 {
+            color: #6e0d72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff8ec8, #c876f1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 18px 40px rgba(216,111,225,0.25);
+        }
+
+        .btn:hover {
+            background: #d473d6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(199,86,193,0.25);
+        }
+
+        .btn-secondary {
+            background: #764ba2;
+        }
+
+        /* Achievements */
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .achievement {
+            background: rgba(255,240,250,0.06);
+            color: #31143b;
+            padding: 22px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.10);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(16px);
+        }
+
+        .achievement-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .achievement h4 {
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        .heart-emoji {
+            color: #ff6b9d;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .card {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements {
+                grid-template-columns: 1fr;
+            }
+
+            .card h2 {
+                font-size: 1.5em;
+            }
+
+            .card h3 {
+                font-size: 1.1em;
+            }
+
+            .brother-message {
+                font-size: 0.95em;
+                padding: 20px;
+                line-height: 1.6;
+            }
+
+            .brother-message h3 {
+                font-size: 1.5em;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .achievement-icon {
+                margin-bottom: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1em;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 10px;
+            }
+
+            .card h2 {
+                font-size: 1.3em;
+                margin-bottom: 15px;
+            }
+
+            .gallery {
+                gap: 10px;
+            }
+
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .achievements {
+                gap: 15px;
+            }
+
+            .achievement {
+                padding: 15px;
+                border-radius: 8px;
+            }
+
+            .achievement h4 {
+                font-size: 0.95em;
+            }
+
+            .achievement p {
+                font-size: 0.85em;
+            }
+
+            .brother-message {
+                font-size: 0.9em;
+                padding: 15px;
+                margin: 20px 0;
+            }
+
+            .message-card {
+                padding: 12px;
+                margin: 8px 0;
+                font-size: 0.9em;
+            }
+
+            .footer {
+                padding: 30px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="birthday-emoji">🎂</div>
+        <h1>Happy Birthday, Monika!</h1>
+        <p class="subtitle">Wishing you endless joy, love, and all the happiness you deserve!</p>
+        <div class="countdown">
+            <span id="countdown">Let the celebration begin!</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Brother's Heartfelt Message -->
+        <div class="brother-message">
+            <h3>A Message from Your Big Brother 💙</h3>
+            <p>
+                Monika, watching you pursue your PhD in Psychology has been one of the greatest joys of my life. Your dedication to understanding the human mind, your resilience through challenging research, and your compassion for others inspire me every single day. 
+            </p>
+            <br>
+            <p>
+                You've always been the one to ask the tough questions, to seek deeper understanding, and to grow through every obstacle. Your intelligence is matched only by your kindness. Whether you're analyzing case studies at 2 AM or helping friends navigate their toughest moments, you bring insight, empathy, and light wherever you go.
+            </p>
+            <br>
+            <p>
+                On your birthday, I want you to know how proud I am of you. Your dreams are becoming reality, and I have no doubt that you'll make a profound impact on the world through your work in Psychology. Keep pushing those boundaries, keep asking those questions, and keep being the amazing sister that you are.
+            </p>
+            <br>
+            <p>
+                Wishing you a birthday filled with joy, laughter, cake, and all the good things you deserve. You've got this! 🌟
+            </p>
+            <p style="margin-top: 15px; font-style: italic;">With all my love,<br>Your Big Brother ❤️</p>
+        </div>
+
+        <!-- Memory Gallery -->
+        <div class="card">
+            <h2>📸 Our Treasured Memories</h2>
+            <p>Click to view our special moments together:</p>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <a href="https://ibb.co/7dN1gm4G"><img src="https://i.ibb.co/Ndny1BSL/Gemini-Generated-Image-qsc17nqsc17nqsc1.png" alt="Gemini-Generated-Image-qsc17nqsc17nqsc1" border="0"></a>
+                </div>
+                <div class="gallery-item">
+                    <a href="https://ibb.co/Nd1H6zpV"><img src="https://i.ibb.co/LXQ2zf6k/Gemini-Generated-Image-elrrccelrrccelrr1123.png" alt="Gemini-Generated-Image-elrrccelrrccelrr1123" border="0"></a>
+                </div>
+                <div class="gallery-item">
+                    <a href="https://ibb.co/PGssb2Zb"><img src="https://i.ibb.co/hFxxnGRn/Gemini-Generated-Image-rjufd9rjufd9rjuf11.png" alt="Gemini-Generated-Image-rjufd9rjufd9rjuf11" border="0"></a>
+                </div>
+                <div class="gallery-item">
+                    <a href="https://ibb.co/MkfNn20Z"><img src="https://i.ibb.co/1GM2ZvW7/4-Screenshot-2026-04-14-171748.png" alt="4-Screenshot-2026-04-14-171748" border="0"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fun Psychology Facts -->
+        <div class="card">
+            <h2>🧠 Fun Fact About You!</h2>
+            <div class="fun-fact">
+                <strong>"The Monika Effect" (Probably):</strong> The uncanny ability to read people like a psychology textbook, analyze their behavior patterns mid-conversation, and somehow make them feel understood at the deepest level. Your superpower isn't just understanding the human psyche—it's making others feel seen and validated. That's the real magic of being a psychologist! ✨
+            </div>
+            <h3>Why You're Perfect for Psychology PhD:</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>Your natural empathy exceeds statistical significance (p < 0.001) 😄</li>
+                <li>You ask "why?" about everything—the hallmark of great research</li>
+                <li>You remember people's stories and genuinely care about their wellbeing</li>
+                <li>Your resilience through tough times shows true growth mindset</li>
+                <li>You make complex psychology concepts sound simple and beautiful</li>
+            </ul>
+        </div>
+
+        <!-- Timeline of Achievements -->
+        <div class="card">
+            <h2>⭐ Your Journey to the PhD</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>The Beginning</h4>
+                    <p>Your curiosity about human behavior starts blooming</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>College Years</h4>
+                    <p>Excelling in psychology, asking tough research questions</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Masters Degree</h4>
+                    <p>Building expertise, conducting meaningful research</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>PhD Pursuit</h4>
+                    <p>Diving deep into research, making a real difference in the field</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Future Impact</h4>
+                    <p>Changing lives through psychology, becoming a leading researcher</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements & Badges -->
+        <div class="card">
+            <h2>🏆 Your Superpowers</h2>
+            <div class="achievements">
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2H32C33.1046 2 34 2.89543 34 4V36C34 37.1046 33.1046 38 32 38H8C6.89543 38 6 37.1046 6 36V4C6 2.89543 6.89543 2 8 2Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M10 8H30M10 14H30M10 20H30M10 26H20" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4>Research Wizard</h4>
+                    <p>Expert at finding truth in data</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2C20 2 14 8 14 14C14 18.4183 16.6863 22.0498 20 23.7279C23.3137 22.0498 26 18.4183 26 14C26 8 20 2 20 2Z" fill="white" stroke="white" stroke-width="2"/>
+                            <circle cx="20" cy="14" r="3" fill="#667eea"/>
+                            <path d="M12 28H28C28 28 26 34 20 38C14 34 12 28 12 28Z" fill="#667eea" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4>Insight Master</h4>
+                    <p>Sees patterns others miss</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 15C8.34315 15 7 16.3431 7 18V30C7 31.6569 8.34315 33 10 33H18" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M30 15C31.6569 15 33 16.3431 33 18V30C33 31.6569 31.6569 33 30 33H22" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M18 33H22M15 10C15 8.89543 15.8954 8 17 8H23C24.1046 8 25 8.89543 25 10V15H15V10Z" fill="#667eea" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4>Empathy Champion</h4>
+                    <p>Makes everyone feel valued</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="16" fill="white" stroke="white" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="12" fill="#667eea" stroke="white" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="8" fill="white" stroke="#667eea" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="4" fill="#667eea"/>
+                        </svg>
+                    </div>
+                    <h4>Goal Crusher</h4>
+                    <p>Never gives up on dreams</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Psychology Quiz -->
+        <div class="card">
+            <h2>🧪 Quick Psychology Quiz</h2>
+            <p>Let's see how well you know psychology (and have some fun!):</p>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h4>Q1: What does "neuroplasticity" mean?</h4>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="a"> The brain's ability to form new neural connections throughout life
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="b"> Plastic surgery for the brain
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="c"> A type of therapy using plastic models
+                    </label>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>Q2: What's Kishore (your brother) to you?</h4>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="a"> My biggest support, my confidant, and the one I can't wait to talk to when things get tough
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="b"> Just my brother
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="c"> Someone I see occasionally
+                    </label>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>Q3: Do you think about your brother (Kishore) to talk with him when you are in a difficult situation?</h4>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="a"> Yes, always - he's my first call, my confidant and support
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="b"> Sometimes, but I try to handle it myself first
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="c"> Not really, I prefer to solve things independently
+                    </label>
+                </div>
+
+                <button class="btn" onclick="checkQuiz()">Check Answers!</button>
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+        </div>
+
+        <!-- Message Board -->
+        <div class="card">
+            <h2>💌 Birthday Wishes & Messages</h2>
+            <div class="message-board">
+                <div class="message-card">
+                    <div class="message-author">Your Loving Big Brother 💙</div>
+                    <div class="message-text">
+                        Happy birthday, Monika! You inspire me every day with your dedication, kindness, and brilliant mind. Enjoy this special day to the fullest!
+                    </div>
+                </div>
+                <div class="message-card">
+                    <div class="message-author">A Message from the Future 🔮</div>
+                    <div class="message-text">
+                        Dear Monika, today you celebrate completing another year. Soon, you'll complete your PhD and change the world through psychology. You've got this!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="card" style="text-align: center;">
+            <h2>🎉 Let's Celebrate!</h2>
+            <p style="margin: 20px 0; font-size: 1.1em;">
+                Today is all about you, Monika! Enjoy your birthday to the fullest. You deserve every bit of happiness and success coming your way.
+            </p>
+            <button class="btn" onclick="triggerCelebration()">Activate Birthday Magic ✨</button>
+            <div id="birthdayMagicResult" style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; display: none; font-size: 1.2em; line-height: 1.8;">
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>With love <span class="heart-emoji">❤️</span> from your big brother</p>
+            <p>Made with care on your special day</p>
+        </div>
+    </div>
+
+    <script>
+        // Confetti Effect - Enhanced
+        function createConfetti() {
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                const colors = ['#ff6b9d', '#c44569', '#667eea', '#764ba2', '#ffc107', '#00bcd4', '#4caf50'];
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                const duration = 5.5 + Math.random() * 1.5;
+                confetti.style.animation = `fall ${duration}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), duration * 1000);
+            }
+        }
+
+        // Add fall animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(${window.innerHeight}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Birthday Celebration
+        function triggerCelebration() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createConfetti, i * 300);
+            }
+            const resultDiv = document.getElementById('birthdayMagicResult');
+            resultDiv.innerHTML = '🎉 Happy Birthday Monika! 🎉<br><br>You are AMAZING! Your brilliance, kindness, and resilience inspire everyone around you. May this year bring you all the joy, success, and love you deserve! ✨';
+            resultDiv.style.display = 'block';
+        }
+
+        // Quiz Function
+        function checkQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            const result = document.getElementById('quizResult');
+
+            let score = 0;
+            let feedback = '';
+
+            if (q1 === 'a') {
+                score++;
+                feedback += '✅ Q1: Correct! Neuroplasticity is amazing!<br>';
+            } else {
+                feedback += '❌ Q1: Not quite. Neuroplasticity is the brain\'s ability to form new neural connections.<br>';
+            }
+
+            if (q2 === 'a') {
+                score++;
+                feedback += '✅ Q2: Absolutely! Kishore means the world to you!<br>';
+            } else {
+                feedback += '❌ Q2: He\'s so much more - your best support system and someone you truly miss and love! 💙<br>';
+            }
+
+            if (q3 === 'a') {
+                score++;
+                feedback += '✅ Q3: Yes! Kishore is your rock and confidant!<br>';
+            } else {
+                feedback += '❌ Q3: Kishore would love to be there for you always! 💙<br>';
+            }
+
+            result.innerHTML = `<strong>Score: ${score}/3 - ${score === 3 ? 'Perfect! You two truly understand each other! 🌟' : score === 2 ? 'Great! You know each other well!' : 'Good effort! You\'re learning!'}</strong><br>${feedback}`;
+            result.style.display = 'block';
+        }
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            createConfetti();
+            document.querySelectorAll('.card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
